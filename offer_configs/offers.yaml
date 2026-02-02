@@ -26,6 +26,8 @@ offer_config:
         threshold: 1
         monitoring_period_days: 2
 
+    - rule_id: offer_enabled
+      rule_type: checksIfOfferIsStillEnabled
         
 
   qualification_condition:

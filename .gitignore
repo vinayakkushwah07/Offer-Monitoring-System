@@ -1,0 +1,9 @@
+.cache/*
+.venv/*
+logs/*
+quer
+query.txt
+requirements.txt
+resposne.txt
+seeds/*
+tests/*
