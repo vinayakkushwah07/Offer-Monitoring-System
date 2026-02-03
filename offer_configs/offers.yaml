@@ -30,9 +30,9 @@ offer_config:
       rule_type: checksIfOfferIsStillEnabled
       rule_parameters:
         is_enabled : 
-          -True
-          -TRUE
-          -true
+          - 'True'
+          - 'TRUE'
+          - 'true'
         
 
   qualification_condition:
