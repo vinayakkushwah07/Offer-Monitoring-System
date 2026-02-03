@@ -7,3 +7,5 @@ requirements.txt
 resposne.txt
 seeds/*
 tests/*
+macros/python_macros/__pycache__/*
+*/__pycache__/*
