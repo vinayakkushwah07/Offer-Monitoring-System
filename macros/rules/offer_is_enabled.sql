@@ -9,7 +9,7 @@ Select
     e.enrollment_date,
     @end_date AS evaluation_date,
 
-    of.is_active AS measured_value,
+    CASE WHEN of.is_active = 'True' THEN 1 ELSE 0 END AS measured_value,
     CASE 
         WHEN of.is_active = 'True' THEN TRUE ELSE FALSE
     END  AS meets_condition
