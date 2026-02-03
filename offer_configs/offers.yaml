@@ -1,10 +1,10 @@
 offer_config:
-  offer_id: new_account_bonus_2025_2
+  offer_id: new_account_bonus_2025
 
   # Offer Lifecycle
-  offer_start_date: "2025-02-01"
-  offer_end_date: "2025-06-30"
-  monitoring_end_date: "2025-09-30"
+  offer_start_date: "2025-01-01"
+  offer_end_date: "2025-01-03"
+  monitoring_end_date: "2025-01-30"
 
   monitoring_rules:
     - rule_id: min_balance_rule
@@ -13,8 +13,8 @@ offer_config:
         account_types:
           - CHECKING
         operator: ">="
-        threshold: 5000.00
-        monitoring_period_days: 5
+        threshold: 500.00
+        monitoring_period_days: 2
 
     - rule_id: debit_card_rule
       rule_type: NumberOfTransactionsMonitoring
@@ -24,10 +24,15 @@ offer_config:
           - DEBIT_POS
         operator: ">="
         threshold: 1
-        monitoring_period_days: 2
+        monitoring_period_days: 1
 
     - rule_id: offer_enabled
       rule_type: checksIfOfferIsStillEnabled
+      rule_parameters:
+        is_enabled : 
+          -True
+          -TRUE
+          -true
         
 
   qualification_condition:
@@ -35,6 +40,7 @@ offer_config:
     conditions:
       - rule_id: min_balance_rule
       - rule_id: debit_card_rule
+      - rule_id: offer_enabled
 
   reward:
     type: CASH

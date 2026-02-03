@@ -12,7 +12,7 @@
         {{ balance_increase_rule(rule.rule_id, offer_id, rule.rule_parameters, offer_start, offer_end) }}
         
     {% elif rule.rule_type == 'checksIfOfferIsStillEnabled' %}
-        {{ is_offer_enabled(rule.rule_id, offer_id, offer_start, offer_end) }}
+        {{ is_offer_enabled(rule.rule_id, offer_id, offer_start, offer_end ) }}
 
     {% endif %}
 {% endmacro %}

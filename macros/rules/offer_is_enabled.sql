@@ -9,9 +9,9 @@ Select
     e.enrollment_date,
     @end_date AS evaluation_date,
 
-    CASE WHEN of.is_active = 'True' THEN 1 ELSE 0 END AS measured_value,
+    CASE WHEN of.offer_is_enabled IN ('TRUE','True','true') THEN 1 ELSE 0 END AS measured_value,
     CASE 
-        WHEN of.is_active = 'True' THEN TRUE ELSE FALSE
+        WHEN of.offer_is_enabled IN ('TRUE','True','true') THEN TRUE ELSE FALSE
     END  AS meets_condition
 from 
     offers of 
@@ -20,7 +20,7 @@ Join
     ON e.offer_id  =  of.offer_id
     AND of.created_at <= e.enrollment_date
 Where 
-    of.is_active = 'True'
+    of.offer_is_enabled  IN ('TRUE','True','true') 
     AND of.created_at <= e.enrollment_date
 
 {% endmacro %}

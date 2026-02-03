@@ -33,7 +33,7 @@ SELECT
     WHERE e.offer_id = '{{offer_id}}'
     AND e.enrollment_date >='{{offer_start}}'
     AND e.enrollment_date <= '{{offer_end}}'
-    AND e.enrollment_date + {{monitoring_days}}  = @end_date
+    AND e.enrollment_date + {{monitoring_days}}  <= @end_date
 
     GROUP BY e.customer_id,e.offer_id,e.enrollment_date
 
